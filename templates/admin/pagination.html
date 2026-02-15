@@ -1,0 +1,20 @@
+{% load admin_list i18n admin_pagination %}
+<p class="paginator">
+{% if pagination_required %}
+  {% if cl.page_num > 1 %}
+    <a href="?{% changelist_page_query cl cl.page_num|add:-1 %}">← {% translate 'Previous' %}</a>
+  {% endif %}
+  {% for i in page_range %}
+    {% paginator_number cl i %}
+  {% endfor %}
+  {% if cl.page_num < cl.paginator.num_pages %}
+    <a href="?{% changelist_page_query cl cl.page_num|add:1 %}">{% translate 'Next' %} →</a>
+  {% endif %}
+  &nbsp;|&nbsp;
+  {% blocktranslate with page=cl.page_num total_pages=cl.paginator.num_pages %}Page {{ page }} of {{ total_pages }}{% endblocktranslate %}
+{% endif %}
+&nbsp;|&nbsp;
+{% blocktranslate count counter=cl.paginator.count %}Total: {{ counter }} item{% plural %}Total: {{ counter }} items{% endblocktranslate %}
+{% if show_all_url %}<a href="{{ show_all_url }}" class="showall">{% translate 'Show all' %}</a>{% endif %}
+{% if cl.formset and cl.result_count %}<input type="submit" name="_save" class="default" value="{% translate 'Save' %}">{% endif %}
+</p>

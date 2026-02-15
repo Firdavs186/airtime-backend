@@ -1,0 +1,45 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+{% load cbu_rate %}
+
+{% block content %}
+<div id="content-main" class="custom-dashboard">
+    {% cbu_usd_uzs as usd_uzs_rate %}
+    {% if usd_uzs_rate %}
+    <div class="admin-exchange-rate">
+        <span class="admin-exchange-label">Курс ЦБ РУз:</span>
+        <span class="admin-exchange-value">1 USD = {{ usd_uzs_rate }} сум</span>
+    </div>
+    {% endif %}
+    <div class="dashboard-section">
+        <h2 class="dashboard-title">Быстрая навигация</h2>
+        <div class="dashboard-cards">
+            {% if app_list %}
+                {% for app in app_list %}
+                    <div class="app-card">
+                        <h3 class="app-title">
+                            <a href="{{ app.app_url }}">{{ app.name }}</a>
+                        </h3>
+                        <ul class="app-models">
+                            {% for model in app.models %}
+                                <li>
+                                    {% if model.admin_url %}
+                                        <a href="{{ model.admin_url }}">{{ model.name }}</a>
+                                        {% if model.add_url %}
+                                            <a href="{{ model.add_url }}" class="add-link" title="Добавить">+</a>
+                                        {% endif %}
+                                    {% else %}
+                                        {{ model.name }}
+                                    {% endif %}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>{% translate 'You don’t have permission to view or edit anything.' %}</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
